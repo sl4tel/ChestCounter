@@ -1,6 +1,7 @@
 const translations = {
   ru: {
     eyebrow: "FORTNITE",
+    tipsPage: "Советы новичку",
     title: "Счётчик сундуков",
     counterLabel: "Найдено сундуков",
     decrement: "Уменьшить",
@@ -41,6 +42,7 @@ const translations = {
   },
   en: {
     eyebrow: "FORTNITE",
+    tipsPage: "Beginner tips",
     title: "Chest counter",
     counterLabel: "Chests found",
     decrement: "Decrease",
@@ -158,8 +160,8 @@ function render() {
   document.documentElement.lang = language;
   document.title =
     language === "ru"
-      ? "ChectCounter — Счётчик сундуков Fortnite"
-      : "ChectCounter — Fortnite Chest Counter";
+      ? "ChestCounter — Счётчик сундуков Fortnite"
+      : "ChestCounter — Fortnite Chest Counter";
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = text[element.dataset.i18n];
@@ -230,7 +232,7 @@ overlayButton.addEventListener("click", () => {
 
   window.open(
     overlayUrl.href,
-    "ChectCounterOverlay",
+    "ChestCounterOverlay",
     "popup=yes,width=280,height=220,left=0,top=0,resizable=yes",
   );
 });

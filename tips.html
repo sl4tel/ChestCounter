@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#613bea" />
+    <title>Советы для новичков — Fortnite</title>
+    <link rel="stylesheet" href="tips.css" />
+  </head>
+  <body>
+    <main class="tips-app">
+      <header class="tips-header">
+        <a class="back-link" href="index.html">← Счётчик</a>
+        <div>
+          <p>FORTNITE</p>
+          <h1>Советы новичку</h1>
+        </div>
+        <button id="language-button" type="button" aria-label="Switch language">EN</button>
+      </header>
+
+      <section class="hero">
+        <div>
+          <span class="hero-label">СОВЕТ ДНЯ</span>
+          <h2 id="featured-title">Приземляйся без толпы</h2>
+          <p id="featured-text">Выбирай место вдали от популярных точек и собирай лут спокойно до первого боя.</p>
+        </div>
+        <button id="another-tip" type="button">Другой совет</button>
+      </section>
+
+      <nav id="filters" class="filters" aria-label="Категории советов"></nav>
+      <section id="tips-grid" class="tips-grid" aria-live="polite"></section>
+
+      <section class="week-plan">
+        <div class="week-heading">
+          <div>
+            <p>СЕМЬ ДНЕЙ</p>
+            <h2>План первого уровня</h2>
+          </div>
+          <strong id="plan-progress">0 / 7</strong>
+        </div>
+        <div id="plan-list" class="plan-list"></div>
+      </section>
+    </main>
+    <script src="tips.js"></script>
+  </body>
+</html>

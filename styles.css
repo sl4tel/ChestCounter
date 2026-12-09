@@ -59,6 +59,23 @@ button {
   background: rgba(255, 255, 255, 0.14);
 }
 
+.tips-link {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(124, 58, 237, 0.22);
+  color: #fff;
+  padding: 0 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.tips-link:hover {
+  background: rgba(124, 58, 237, 0.34);
+}
+
 .eyebrow {
   margin: 0 0 4px;
   color: #a78bfa;

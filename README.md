@@ -1,10 +1,10 @@
-# ChectCounter
+# ChestCounter
 
-A browser-based Fortnite chest counter with Russian and English interfaces.
+A browser-based Fortnite chest counter and beginner tips guide with Russian and English interfaces.
 
 ## Open online
 
-[Open ChectCounter](https://sl4tel.github.io/ChectCounter/)
+[Open ChestCounter](https://sl4tel.github.io/ChestCounter/)
 
 ## Run
 
