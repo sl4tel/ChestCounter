@@ -1,6 +1,8 @@
 # ChestCounter
 
 A browser-based Fortnite chest counter and beginner tips guide with Russian and English interfaces.
+The tips page includes categorized advice, a seven-day checklist, and quizzes at
+easy, medium, and hard difficulty levels.
 
 ## Open online
 
