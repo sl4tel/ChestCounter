@@ -27,7 +27,7 @@
         </div>
       </section>
 
-      <section class="stat-grid" aria-label="Match statistics">
+      <section class="stat-grid" aria-label="Статистика матчей" data-i18n-aria="statsAria">
         <article class="stat-card">
           <span class="stat-icon win-icon" aria-hidden="true">♛</span>
           <output id="match-wins" class="stat-value" aria-live="polite">0</output>
@@ -57,7 +57,58 @@
         </article>
       </section>
 
-      <nav class="page-links" aria-label="Other pages">
+      <p class="totals-note" data-i18n="totalsNote">
+        Общие показатели складываются из ручных изменений и записей матчей.
+      </p>
+
+      <section class="record-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="recordEyebrow">НОВЫЙ РЕЗУЛЬТАТ</p>
+            <h2 data-i18n="recordTitle">Записать матч</h2>
+          </div>
+        </div>
+        <form id="match-form">
+          <label class="form-field">
+            <span data-i18n="matchDate">Дата</span>
+            <input id="match-date" name="date" type="date" required />
+          </label>
+          <label class="form-field">
+            <span data-i18n="matchPlacement">Место</span>
+            <input id="match-placement" name="placement" type="number" min="1" step="1" inputmode="numeric" placeholder="1" required />
+          </label>
+          <label class="form-field">
+            <span data-i18n="matchEliminations">Устранения</span>
+            <input id="match-eliminations-input" name="eliminations" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required />
+          </label>
+          <button class="submit-button" type="submit" data-i18n="saveMatch">Сохранить матч</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="chart-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="progressEyebrow">ПРОГРЕСС</p>
+            <h2 data-i18n="progressTitle">Устранения по матчам</h2>
+          </div>
+          <span class="chart-caption" data-i18n="chartCaption">Последние 10 игр</span>
+        </div>
+        <div id="stats-chart" class="stats-chart" role="img" aria-label="График устранений по матчам"></div>
+      </section>
+
+      <section class="history-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="historyEyebrow">ЖУРНАЛ</p>
+            <h2 data-i18n="historyTitle">История матчей</h2>
+          </div>
+          <span id="match-count" class="match-count">0</span>
+        </div>
+        <div id="match-history" class="match-history" aria-live="polite"></div>
+      </section>
+
+      <nav class="page-links" aria-label="Другие страницы" data-i18n-aria="pagesAria">
         <a href="tips.html" data-i18n="tipsLink">Советы новичку →</a>
         <a href="index.html" data-i18n="counterLink">Счётчик сундуков →</a>
       </nav>
