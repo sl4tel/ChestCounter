@@ -53,6 +53,22 @@ button, a { font: inherit; }
   text-decoration: none;
 }
 
+.routes-page-link {
+  display: block;
+  margin-top: 20px;
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  border-radius: 14px;
+  background: rgba(124, 58, 237, 0.12);
+  color: #ddd6fe;
+  padding: 14px 18px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.routes-page-link:hover { background: rgba(124, 58, 237, 0.22); }
+
 #language-button {
   width: 52px;
   height: 52px;

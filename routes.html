@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Маршруты высадки — ChestCounter</title>
+    <link rel="stylesheet" href="routes.css" />
+  </head>
+  <body>
+    <main class="route-app">
+      <header class="route-header">
+        <a class="back-link" href="index.html" data-i18n="back">← К счётчику</a>
+        <div class="header-title">
+          <p>FORTNITE</p>
+          <h1 data-i18n="title">Маршруты высадки</h1>
+        </div>
+        <button id="language-button" class="language-button" type="button" aria-label="Switch to English">EN</button>
+      </header>
+
+      <section class="route-intro">
+        <p class="eyebrow" data-i18n="eyebrow">ПЛАНИРУЙ ПЕРЕД МАТЧЕМ</p>
+        <h2 data-i18n="introTitle">Выбери свой маршрут</h2>
+        <p data-i18n="introText">Схема условная: выбери точку высадки и продумай путь к следующей зоне.</p>
+      </section>
+
+      <section class="route-layout">
+        <article class="map-card">
+          <div class="map-heading">
+            <div>
+              <p class="eyebrow" data-i18n="mapEyebrow">ТРЕНИРОВОЧНАЯ СХЕМА</p>
+              <h2 data-i18n="mapTitle">Остров и маршруты</h2>
+            </div>
+            <span class="map-legend"><i></i><span data-i18n="activeRoute">Выбранный путь</span></span>
+          </div>
+          <div class="map-frame">
+            <svg id="route-map" class="route-map" viewBox="0 0 800 480" role="img" aria-label="Условная мини-карта с маршрутом" data-i18n-aria="mapDescription">
+              <defs>
+                <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#a5d6e8" stroke-opacity=".08" stroke-width="1" />
+                </pattern>
+                <marker id="route-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#f8fafc" />
+                </marker>
+              </defs>
+              <rect class="map-water" width="800" height="480" rx="18" />
+              <rect width="800" height="480" fill="url(#map-grid)" />
+              <g class="map-waves" aria-hidden="true">
+                <path d="M22 105c28-12 45 12 74 0m-65 22c28-12 45 12 74 0M660 414c28-12 45 12 74 0m-65 22c28-12 45 12 74 0" />
+              </g>
+              <path class="island-shape" d="M70 95C105 38 170 22 230 48 285 5 370 10 420 40 460 5 520 5 570 38 650 8 730 36 735 90 775 130 770 190 748 224 780 270 760 328 732 351 755 410 700 464 640 447 585 480 520 460 485 438 430 480 360 470 330 445 270 478 200 458 190 418 125 443 62 408 75 356 32 324 36 263 62 232 29 183 40 120 70 95Z" />
+              <path class="terrain forest" d="M167 113c36-26 81-18 105 3 22 20 18 50-7 65-32 19-90 4-106-22-10-16-7-34 8-46Zm-8 176c31-17 75-8 88 16 15 27-9 48-41 47-37-1-67-35-47-63Zm358-70c29-25 76-20 91 5 17 29-8 54-43 50-40-5-70-31-48-55Z" />
+              <path class="terrain ridge" d="m520 143 37-54 32 43 29-62 45 76-24 26-52-16-34 22-33-35Zm-177 37 26-39 25 36-17 20-34-17Z" />
+              <path class="terrain field" d="M294 294c37-31 93-28 116 2 22 28-2 56-43 59-46 4-99-27-73-61Zm81-172c33-19 73-10 82 12 11 26-19 42-49 37-31-5-56-31-33-49Z" />
+              <path class="lake" d="M381 205c22-21 62-19 77 3 16 23 0 51-29 59-32 9-67-11-63-36 1-10 6-19 15-26Z" />
+              <path class="road" d="M189 124c55 27 82 42 129 82 49 43 83 58 127 69 51 13 93 39 149 48M147 340c55-33 86-47 145-46 70 0 91 59 150 77m173-263c-45 32-76 64-104 105-31 45-49 80-69 145" />
+              <path id="route-path" class="route-path" d="" marker-end="url(#route-arrow)" />
+              <circle id="route-origin" class="route-endpoint" r="10" />
+              <circle id="route-destination" class="route-endpoint route-endpoint-destination" r="10" />
+              <g class="poi" data-poi="flaming">
+                <circle cx="60" cy="290" r="7" />
+                <text class="poi-label" x="69" y="282" data-location="flaming">Flaming Fields</text>
+              </g>
+              <g class="poi" data-poi="ruins">
+                <circle cx="79" cy="198" r="7" />
+                <text class="poi-label" x="88" y="190" data-location="ruins">Ruins Reef</text>
+              </g>
+              <g class="poi" data-poi="biters">
+                <circle cx="105" cy="118" r="7" />
+                <text class="poi-label" x="114" y="110" data-location="biters">Biters Bay</text>
+              </g>
+              <g class="poi" data-poi="ripe">
+                <circle cx="269" cy="73" r="7" />
+                <text class="poi-label" x="232" y="55" data-location="ripe">Ripe Retreat</text>
+              </g>
+              <g class="poi" data-poi="signal">
+                <circle cx="446" cy="35" r="7" />
+                <text class="poi-label" x="407" y="22" data-location="signal">Signal Summit</text>
+              </g>
+              <g class="poi" data-poi="slurp">
+                <circle cx="640" cy="111" r="7" />
+                <text class="poi-label" x="600" y="93" data-location="slurp">Slurp Station</text>
+              </g>
+              <g class="poi" data-poi="weeping">
+                <circle cx="486" cy="124" r="7" />
+                <text class="poi-label" x="447" y="108" data-location="weeping">Weeping Waters</text>
+              </g>
+              <g class="poi" data-poi="peely">
+                <circle cx="301" cy="189" r="7" />
+                <text class="poi-label" x="263" y="174" data-location="peely">Peely's Point</text>
+              </g>
+              <g class="poi" data-poi="rifted">
+                <circle cx="549" cy="245" r="7" />
+                <text class="poi-label" x="511" y="269" data-location="rifted">Rifted Relics</text>
+              </g>
+              <g class="poi" data-poi="wallside">
+                <circle cx="740" cy="241" r="7" />
+                <text class="poi-label" x="666" y="225" data-location="wallside">Wallside Watch</text>
+              </g>
+              <g class="poi" data-poi="hungry">
+                <circle cx="274" cy="318" r="7" />
+                <text class="poi-label" x="226" y="341" data-location="hungry">Hungry Heights</text>
+              </g>
+              <g class="poi" data-poi="burdies">
+                <circle cx="684" cy="342" r="7" />
+                <text class="poi-label" x="648" y="366" data-location="burdies">Burdies</text>
+              </g>
+              <g class="poi" data-poi="pitchers">
+                <circle cx="522" cy="358" r="7" />
+                <text class="poi-label" x="480" y="383" data-location="pitchers">Pitcher's Pit</text>
+              </g>
+              <g class="poi" data-poi="bluebell">
+                <circle cx="274" cy="445" r="7" />
+                <text class="poi-label" x="226" y="468" data-location="bluebell">Bluebell Bluffs</text>
+              </g>
+            </svg>
+          </div>
+          <p class="map-note" data-i18n="mapNote">Схема использует текущие названия точек, но не копирует официальное изображение карты.</p>
+          <a class="map-source" href="https://fortnite-api.com/v1/map?language=en" target="_blank" rel="noopener noreferrer" data-i18n="mapSource">Источник названий и координат POI</a>
+          <p id="route-summary" class="route-summary" role="status" aria-live="polite"></p>
+        </article>
+
+        <section class="route-picker" aria-labelledby="route-picker-title">
+          <p class="eyebrow" data-i18n="routesEyebrow">ВАРИАНТЫ</p>
+          <h2 id="route-picker-title" data-i18n="routesTitle">Маршруты</h2>
+          <div id="route-options" class="route-options" role="group" aria-label="Выбери маршрут" data-i18n-aria="routesTitle"></div>
+        </section>
+      </section>
+
+      <nav class="page-links" aria-label="Другие страницы">
+        <a href="tips.html" data-i18n="tipsLink">Советы новичку →</a>
+        <a href="stats.html" data-i18n="statsLink">Статистика матчей →</a>
+        <a href="index.html" data-i18n="counterLink">Счётчик сундуков →</a>
+      </nav>
+    </main>
+    <script src="routes.js"></script>
+  </body>
+</html>

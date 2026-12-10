@@ -7,6 +7,7 @@ stored in the browser.
 The separate `stats.html` page tracks match wins, top-10 finishes, and eliminations,
 with a match history, a chart, period-based averages and rates, and all-time personal records.
 Match history can also be exported as a CSV file, and personal records include the longest top-10 streak.
+The `routes.html` page offers an original schematic mini-map with selectable drop and movement routes.
 
 ## Open online
 

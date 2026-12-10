@@ -500,6 +500,8 @@ function renderLanguage() {
   document.querySelector(".week-heading p").textContent = language === "ru" ? "СЕМЬ ДНЕЙ" : "SEVEN DAYS";
   document.querySelector(".week-heading h2").textContent = language === "ru" ? "План первого уровня" : "First-level plan";
   document.querySelector(".tips-header h1").textContent = language === "ru" ? "Советы новичку" : "Beginner tips";
+  document.querySelector(".routes-page-link").textContent =
+    language === "ru" ? "Маршруты высадки →" : "Drop routes →";
   document.title = language === "ru" ? "Советы для новичков — Fortnite" : "Beginner tips — Fortnite";
   activeCategory = page.categories[0];
   featuredIndex = 0;
