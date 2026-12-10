@@ -180,6 +180,123 @@ button, a { font: inherit; }
   text-align: center;
 }
 
+.period-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(17, 24, 39, 0.6);
+  padding: 12px 16px;
+}
+
+.period-panel > strong {
+  color: #cbd5e1;
+  font-size: 0.82rem;
+}
+
+.period-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.period-filters button {
+  min-height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  padding: 0 11px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.period-filters button:hover { border-color: rgba(167, 139, 250, 0.45); color: #e2e8f0; }
+.period-filters button.active { border-color: #8b5cf6; background: rgba(124, 58, 237, 0.25); color: #fff; }
+
+.average-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.average-card {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: rgba(17, 24, 39, 0.52);
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.average-card span {
+  color: #94a3b8;
+  font-size: 0.73rem;
+  line-height: 1.35;
+}
+
+.average-card output {
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-note {
+  margin: 7px 2px 0;
+  color: #64748b;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.personal-records-section { margin-top: 24px; }
+
+.personal-record-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.personal-record-card {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(91, 33, 182, 0.16), rgba(17, 24, 39, 0.76));
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.personal-record-card > span {
+  color: #c4b5fd;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.personal-record-card output {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.personal-record-card time {
+  min-height: 1em;
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
 .record-card,
 .chart-card,
 .history-section {
@@ -282,6 +399,27 @@ button, a { font: inherit; }
 .history-section .section-heading { margin-bottom: 12px; }
 .match-history { display: grid; gap: 8px; }
 
+.history-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.export-button {
+  min-height: 34px;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.12);
+  color: #ddd6fe;
+  padding: 0 11px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.export-button:hover:not(:disabled) { border-color: #8b5cf6; background: rgba(124, 58, 237, 0.24); }
+.export-button:disabled { cursor: not-allowed; opacity: 0.45; }
+
 .history-row {
   display: grid;
   grid-template-columns: minmax(100px, 1fr) minmax(120px, 1.3fr) minmax(100px, 0.8fr) 36px;
@@ -348,6 +486,10 @@ a:focus-visible {
   .stat-grid { grid-template-columns: 1fr; }
   .stat-card { min-height: 210px; }
   .stat-card h2 { min-height: 0; }
+  .period-panel { align-items: flex-start; flex-direction: column; }
+  .period-filters { width: 100%; }
+  .period-filters button { flex: 1; padding-inline: 8px; }
+  .personal-record-grid { grid-template-columns: 1fr; }
   #match-form { grid-template-columns: 1fr 1fr; }
   .submit-button { grid-column: 1 / -1; }
   .history-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 8px; }

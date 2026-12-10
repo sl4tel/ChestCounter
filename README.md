@@ -5,7 +5,8 @@ The tips page includes categorized advice, a seven-day checklist, and quizzes at
 easy, medium, and hard difficulty levels. Tips can be saved to a favorites list
 stored in the browser.
 The separate `stats.html` page tracks match wins, top-10 finishes, and eliminations,
-with a match history and a chart of eliminations over recent games.
+with a match history, a chart, period-based averages and rates, and all-time personal records.
+Match history can also be exported as a CSV file.
 
 ## Open online
 

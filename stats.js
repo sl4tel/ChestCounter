@@ -3,6 +3,8 @@ const translations = {
     backToCounter: "← К счётчику",
     statsAria: "Статистика матчей",
     pagesAria: "Другие страницы",
+    averagesAria: "Средние показатели",
+    recordsAria: "Личные рекорды за всё время",
     pageTitle: "Статистика матчей",
     eyebrow: "ТВОЯ ИГРА В ЦИФРАХ",
     introTitle: "Отмечай каждый результат",
@@ -20,6 +22,21 @@ const translations = {
     counterLink: "Счётчик сундуков →",
     languageLabel: "Switch to English",
     totalsNote: "Общие показатели складываются из ручных изменений и записей матчей.",
+    periodLabel: "Период статистики",
+    last7Days: "7 дней",
+    last30Days: "30 дней",
+    allTime: "Всё время",
+    periodMatches: "Матчей за период",
+    averageEliminations: "Среднее устранений",
+    averagePlacement: "Среднее место",
+    winRate: "Процент побед",
+    topTenRate: "Процент топ-10",
+    analyticsNote: "Средние значения считаются по сохранённым матчам за выбранный период.",
+    recordsEyebrow: "ЛИЧНОЕ ДОСТИЖЕНИЕ",
+    recordsTitle: "Рекорды за всё время",
+    recordEliminations: "Больше всего устранений",
+    recordPlacement: "Лучшее место",
+    noRecord: "Запиши матч, чтобы установить рекорд.",
     recordEyebrow: "НОВЫЙ РЕЗУЛЬТАТ",
     recordTitle: "Записать матч",
     matchDate: "Дата",
@@ -29,12 +46,15 @@ const translations = {
     matchSaved: "Результат матча сохранён",
     progressEyebrow: "ПРОГРЕСС",
     progressTitle: "Устранения по матчам",
-    chartCaption: "Последние 10 игр",
+    chartCaption: "До 10 матчей за период",
     chartEmpty: "Запиши первый матч, чтобы увидеть график.",
+    chartPeriodEmpty: "За этот период матчей нет.",
     chartLabel: "График устранений по последним матчам",
     historyEyebrow: "ЖУРНАЛ",
     historyTitle: "История матчей",
     historyEmpty: "Пока нет записей. Сохрани результат первого матча.",
+    historyPeriodEmpty: "За этот период матчей нет.",
+    exportHistory: "Экспорт CSV",
     matchWin: "Победа",
     matchTopTen: "Топ-10",
     matchPlayed: "Место",
@@ -46,6 +66,8 @@ const translations = {
     backToCounter: "← Back to counter",
     statsAria: "Match statistics",
     pagesAria: "Other pages",
+    averagesAria: "Average stats",
+    recordsAria: "All-time personal records",
     pageTitle: "Match stats",
     eyebrow: "YOUR GAME IN NUMBERS",
     introTitle: "Track every result",
@@ -63,6 +85,21 @@ const translations = {
     counterLink: "Chest counter →",
     languageLabel: "Переключить на русский",
     totalsNote: "Totals combine manual adjustments and saved match records.",
+    periodLabel: "Stats period",
+    last7Days: "7 days",
+    last30Days: "30 days",
+    allTime: "All time",
+    periodMatches: "Matches in period",
+    averageEliminations: "Avg. eliminations",
+    averagePlacement: "Avg. placement",
+    winRate: "Win rate",
+    topTenRate: "Top 10 rate",
+    analyticsNote: "Averages are based on saved matches within the selected period.",
+    recordsEyebrow: "PERSONAL BEST",
+    recordsTitle: "All-time records",
+    recordEliminations: "Most eliminations",
+    recordPlacement: "Best placement",
+    noRecord: "Log a match to set a record.",
     recordEyebrow: "NEW RESULT",
     recordTitle: "Log a match",
     matchDate: "Date",
@@ -72,12 +109,15 @@ const translations = {
     matchSaved: "Match result saved",
     progressEyebrow: "PROGRESS",
     progressTitle: "Eliminations by match",
-    chartCaption: "Last 10 matches",
+    chartCaption: "Up to 10 matches in period",
     chartEmpty: "Log your first match to see the chart.",
+    chartPeriodEmpty: "No matches in this period.",
     chartLabel: "Eliminations in recent matches",
     historyEyebrow: "LOG",
     historyTitle: "Match history",
     historyEmpty: "No matches yet. Save your first match result.",
+    historyPeriodEmpty: "No matches in this period.",
+    exportHistory: "Export CSV",
     matchWin: "Victory",
     matchTopTen: "Top 10",
     matchPlayed: "Place",
@@ -94,8 +134,12 @@ const statKeys = {
 };
 const historyKey = "chestcounter-match-history";
 const baselineKey = "chestcounter-match-baseline";
+const periodKey = "chestcounter-match-period";
 
 let language = localStorage.getItem("chectcounter-language") === "en" ? "en" : "ru";
+let selectedPeriod = ["7", "30", "all"].includes(localStorage.getItem(periodKey))
+  ? localStorage.getItem(periodKey)
+  : "all";
 let matchHistory = loadMatchHistory();
 let manualBase = loadManualBase();
 let matchValues = calculateMatchValues();
@@ -155,6 +199,29 @@ function saveHistory() {
   localStorage.setItem(historyKey, JSON.stringify(matchHistory));
 }
 
+function exportMatchHistory() {
+  const text = translations[language];
+  const matches = [...matchHistory].sort(
+    (a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt,
+  );
+  const rows = [
+    [text.matchDate, text.matchPlacement, text.matchEliminations],
+    ...matches.map((match) => [match.date, match.placement, match.eliminations]),
+  ];
+  const csv = `\uFEFF${rows
+    .map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))
+    .join("\r\n")}`;
+  const file = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `chestcounter-matches-${getLocalDateString()}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function saveManualBase() {
   localStorage.setItem(baselineKey, JSON.stringify(manualBase));
 }
@@ -167,6 +234,55 @@ function calculateMatchValues() {
     values.eliminations += match.eliminations;
   }
   return values;
+}
+
+function getPeriodMatches() {
+  if (selectedPeriod === "all") return [...matchHistory];
+
+  const days = Number(selectedPeriod);
+  const firstDay = new Date();
+  firstDay.setHours(0, 0, 0, 0);
+  firstDay.setDate(firstDay.getDate() - days + 1);
+  const startDate = getLocalDateString(firstDay);
+  const endDate = getLocalDateString();
+  return matchHistory.filter((match) => match.date >= startDate && match.date <= endDate);
+}
+
+function formatAverage(value) {
+  return value.toLocaleString(language === "ru" ? "ru-RU" : "en-US", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+}
+
+function renderPersonalRecords() {
+  const eliminationsValue = document.querySelector("#record-eliminations");
+  const eliminationsDate = document.querySelector("#record-eliminations-date");
+  const placementValue = document.querySelector("#record-placement");
+  const placementDate = document.querySelector("#record-placement-date");
+
+  if (matchHistory.length === 0) {
+    eliminationsValue.textContent = "—";
+    placementValue.textContent = "—";
+    eliminationsDate.textContent = translations[language].noRecord;
+    placementDate.textContent = translations[language].noRecord;
+    eliminationsDate.removeAttribute("datetime");
+    placementDate.removeAttribute("datetime");
+    return;
+  }
+
+  const bestEliminations = matchHistory.reduce((best, match) =>
+    match.eliminations > best.eliminations ? match : best,
+  );
+  const bestPlacement = matchHistory.reduce((best, match) =>
+    match.placement < best.placement ? match : best,
+  );
+  eliminationsValue.textContent = String(bestEliminations.eliminations);
+  placementValue.textContent = `#${bestPlacement.placement}`;
+  eliminationsDate.textContent = formatDate(bestEliminations.date);
+  placementDate.textContent = formatDate(bestPlacement.date);
+  eliminationsDate.setAttribute("datetime", bestEliminations.date);
+  placementDate.setAttribute("datetime", bestPlacement.date);
 }
 
 function getLocalDateString(date = new Date()) {
@@ -195,14 +311,17 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function renderChart() {
+function renderChart(periodMatches) {
   const chart = document.querySelector("#stats-chart");
-  const recentMatches = [...matchHistory]
+  const recentMatches = [...periodMatches]
     .sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt)
     .slice(-10);
 
   if (recentMatches.length === 0) {
-    chart.innerHTML = `<p class="empty-state">${escapeHtml(translations[language].chartEmpty)}</p>`;
+    const emptyMessage = selectedPeriod === "all"
+      ? translations[language].chartEmpty
+      : translations[language].chartPeriodEmpty;
+    chart.innerHTML = `<p class="empty-state">${escapeHtml(emptyMessage)}</p>`;
     chart.setAttribute("aria-label", translations[language].chartLabel);
     return;
   }
@@ -251,16 +370,20 @@ function renderChart() {
   `;
 }
 
-function renderHistory() {
+function renderHistory(periodMatches) {
   const list = document.querySelector("#match-history");
-  const matches = [...matchHistory].sort(
+  const matches = [...periodMatches].sort(
     (a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt,
   );
   const text = translations[language];
   document.querySelector("#match-count").textContent = String(matches.length);
+  document.querySelector("#export-history").disabled = matchHistory.length === 0;
 
   if (matches.length === 0) {
-    list.innerHTML = `<p class="empty-state">${escapeHtml(text.historyEmpty)}</p>`;
+    const emptyMessage = selectedPeriod === "all"
+      ? text.historyEmpty
+      : text.historyPeriodEmpty;
+    list.innerHTML = `<p class="empty-state">${escapeHtml(emptyMessage)}</p>`;
     return;
   }
 
@@ -288,6 +411,7 @@ function renderHistory() {
 function render() {
   const text = translations[language];
   matchValues = calculateMatchValues();
+  const periodMatches = getPeriodMatches();
   document.documentElement.lang = language;
   document.title = language === "ru"
     ? "Статистика матчей — ChestCounter"
@@ -302,6 +426,11 @@ function render() {
 
   document.querySelector("#form-status").textContent =
     formStatusKey ? text[formStatusKey] : "";
+  document.querySelectorAll("[data-period]").forEach((button) => {
+    const selected = button.dataset.period === selectedPeriod;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
   document.querySelector("#language-button").textContent = language === "ru" ? "EN" : "RU";
   document.querySelector("#language-button").setAttribute("aria-label", text.languageLabel);
   document.querySelector("#match-wins").textContent = String(matchValues.wins);
@@ -313,12 +442,48 @@ function render() {
         ? manualBase[button.dataset.stat] === 0
         : matchValues[button.dataset.stat] === Number.MAX_SAFE_INTEGER;
   });
-  renderChart();
-  renderHistory();
+  document.querySelector("#period-match-count").textContent =
+    String(periodMatches.length);
+  const periodWins = periodMatches.filter((match) => match.placement === 1).length;
+  const periodTopTens = periodMatches.filter((match) => match.placement <= 10).length;
+  document.querySelector("#average-eliminations").textContent =
+    periodMatches.length
+      ? formatAverage(
+          periodMatches.reduce((sum, match) => sum + match.eliminations, 0) /
+            periodMatches.length,
+        )
+      : "—";
+  document.querySelector("#average-placement").textContent =
+    periodMatches.length
+      ? formatAverage(
+          periodMatches.reduce((sum, match) => sum + match.placement, 0) /
+            periodMatches.length,
+        )
+      : "—";
+  document.querySelector("#win-rate").textContent =
+    periodMatches.length
+        ? `${formatAverage((periodWins / periodMatches.length) * 100)}%`
+        : "—";
+  document.querySelector("#top-ten-rate").textContent =
+    periodMatches.length
+        ? `${formatAverage((periodTopTens / periodMatches.length) * 100)}%`
+        : "—";
+  renderPersonalRecords();
+  renderChart(periodMatches);
+  renderHistory(periodMatches);
   for (const [stat, key] of Object.entries(statKeys)) {
     localStorage.setItem(key, String(matchValues[stat]));
   }
 }
+
+document.querySelector("#period-filters").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-period]");
+  if (!button || button.dataset.period === selectedPeriod) return;
+
+  selectedPeriod = button.dataset.period;
+  localStorage.setItem(periodKey, selectedPeriod);
+  render();
+});
 
 document.querySelectorAll("[data-stat]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -373,6 +538,8 @@ document.querySelector("#match-history").addEventListener("click", (event) => {
   saveHistory();
   render();
 });
+
+document.querySelector("#export-history").addEventListener("click", exportMatchHistory);
 
 document.querySelector("#language-button").addEventListener("click", () => {
   language = language === "ru" ? "en" : "ru";

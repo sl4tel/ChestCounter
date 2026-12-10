@@ -61,6 +61,63 @@
         Общие показатели складываются из ручных изменений и записей матчей.
       </p>
 
+      <section class="period-panel">
+        <strong data-i18n="periodLabel">Период статистики</strong>
+        <div id="period-filters" class="period-filters" role="group" aria-label="Период статистики" data-i18n-aria="periodLabel">
+          <button type="button" data-period="7" aria-pressed="false" data-i18n="last7Days">7 дней</button>
+          <button type="button" data-period="30" aria-pressed="false" data-i18n="last30Days">30 дней</button>
+          <button type="button" data-period="all" aria-pressed="true" data-i18n="allTime">Всё время</button>
+        </div>
+      </section>
+
+      <section class="average-grid" aria-label="Средние показатели" data-i18n-aria="averagesAria">
+        <article class="average-card">
+          <span data-i18n="periodMatches">Матчей за период</span>
+          <output id="period-match-count">0</output>
+        </article>
+        <article class="average-card">
+          <span data-i18n="averageEliminations">Среднее устранений</span>
+          <output id="average-eliminations">—</output>
+        </article>
+        <article class="average-card">
+          <span data-i18n="averagePlacement">Среднее место</span>
+          <output id="average-placement">—</output>
+        </article>
+        <article class="average-card">
+          <span data-i18n="winRate">Процент побед</span>
+          <output id="win-rate">—</output>
+        </article>
+        <article class="average-card">
+          <span data-i18n="topTenRate">Процент топ-10</span>
+          <output id="top-ten-rate">—</output>
+        </article>
+      </section>
+
+      <p class="analytics-note" data-i18n="analyticsNote">
+        Средние значения считаются по сохранённым матчам за выбранный период.
+      </p>
+
+      <section class="personal-records-section" aria-label="Личные рекорды" data-i18n-aria="recordsAria">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="recordsEyebrow">ЛИЧНОЕ ДОСТИЖЕНИЕ</p>
+            <h2 data-i18n="recordsTitle">Рекорды за всё время</h2>
+          </div>
+        </div>
+        <div class="personal-record-grid">
+          <article class="personal-record-card">
+            <span data-i18n="recordEliminations">Больше всего устранений</span>
+            <output id="record-eliminations">—</output>
+            <time id="record-eliminations-date"></time>
+          </article>
+          <article class="personal-record-card">
+            <span data-i18n="recordPlacement">Лучшее место</span>
+            <output id="record-placement">—</output>
+            <time id="record-placement-date"></time>
+          </article>
+        </div>
+      </section>
+
       <section class="record-card">
         <div class="section-heading">
           <div>
@@ -103,7 +160,10 @@
             <p class="eyebrow" data-i18n="historyEyebrow">ЖУРНАЛ</p>
             <h2 data-i18n="historyTitle">История матчей</h2>
           </div>
-          <span id="match-count" class="match-count">0</span>
+          <div class="history-heading-actions">
+            <span id="match-count" class="match-count">0</span>
+            <button id="export-history" class="export-button" type="button" data-i18n="exportHistory" disabled>Экспорт CSV</button>
+          </div>
         </div>
         <div id="match-history" class="match-history" aria-live="polite"></div>
       </section>
