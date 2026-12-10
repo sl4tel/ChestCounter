@@ -1,8 +1,11 @@
 const data = {
   ru: {
-    categories: ["Все", "Посадка", "Лут", "Сражения", "Стройка", "Зона"],
+    categories: ["Все", "Посадка", "Лут", "Сражения", "Стройка", "Зона", "Избранное"],
     back: "← Счётчик",
     another: "Другой совет",
+    saveTip: "Сохранить совет",
+    removeTip: "Убрать из избранного",
+    emptyFavorites: "Пока нет избранных советов. Нажми на звёздочку в карточке совета, чтобы сохранить его.",
     tips: [
       ["Посадка", "Посмотри маршрут автобуса", "Выбирай место вдали от популярных точек и не приземляйся с толпой.", "◒"],
       ["Посадка", "Планируй несколько точек", "Во время полёта отмечай запасной домик или укрытие на случай долгого боя.", "↟"],
@@ -136,9 +139,12 @@ const data = {
     },
   },
   en: {
-    categories: ["All", "Landing", "Loot", "Combat", "Building", "Zone"],
+    categories: ["All", "Landing", "Loot", "Combat", "Building", "Zone", "Saved"],
     back: "← Counter",
     another: "Another tip",
+    saveTip: "Save tip",
+    removeTip: "Remove from saved",
+    emptyFavorites: "No saved tips yet. Select the star on a tip card to save it.",
     tips: [
       ["Landing", "Check the battle bus route", "Choose a spot away from popular locations and avoid dropping with a crowd.", "◒"],
       ["Landing", "Plan backup landing points", "Mark an alternative house or cover spot in case the first route takes too long.", "↟"],
@@ -277,6 +283,7 @@ let language = localStorage.getItem("chectcounter-language") === "en" ? "en" : "
 let activeCategory = data[language].categories[0];
 let featuredIndex = 0;
 let completed = new Set(JSON.parse(localStorage.getItem("fortnite-plan-completed") || "[]"));
+let favoriteTipIds = new Set(JSON.parse(localStorage.getItem("fortnite-favorite-tips") || "[]"));
 let selectedDifficulty = ["easy", "medium", "hard"].includes(localStorage.getItem("fortnite-quiz-difficulty"))
   ? localStorage.getItem("fortnite-quiz-difficulty")
   : "easy";
@@ -298,9 +305,15 @@ function escapeHtml(value) {
 }
 
 function renderFilters() {
-  filters.innerHTML = data[language].categories.map((category) =>
-    `<button class="filter ${category === activeCategory ? "active" : ""}" type="button" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`
-  ).join("");
+  const categories = data[language].categories;
+  const savedCategory = categories[categories.length - 1];
+  filters.setAttribute("aria-label", language === "ru" ? "Категории советов" : "Tip categories");
+  filters.innerHTML = categories.map((category) => {
+    const label = category === savedCategory && favoriteTipIds.size
+      ? `${category} (${favoriteTipIds.size})`
+      : category;
+    return `<button class="filter ${category === activeCategory ? "active" : ""}" type="button" data-category="${escapeHtml(category)}">${escapeHtml(label)}</button>`;
+  }).join("");
   filters.querySelectorAll(".filter").forEach((button) => {
     button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
@@ -311,16 +324,46 @@ function renderFilters() {
 }
 
 function renderTips() {
-  const all = data[language].categories[0];
-  const tips = data[language].tips.filter((tip) => activeCategory === all || tip[0] === activeCategory);
-  tipsGrid.innerHTML = tips.map((tip) =>
-    `<article class="tip-card">
-      <span class="tip-icon">${escapeHtml(tip[3])}</span>
-      <h3>${escapeHtml(tip[1])}</h3>
-      <p>${escapeHtml(tip[2])}</p>
-    </article>`
-  ).join("");
+  const categories = data[language].categories;
+  const allCategory = categories[0];
+  const savedCategory = categories[categories.length - 1];
+  const tips = data[language].tips
+    .map((tip, index) => ({ tip, index }))
+    .filter(({ tip, index }) => {
+      if (activeCategory === allCategory) return true;
+      if (activeCategory === savedCategory) return favoriteTipIds.has(index);
+      return tip[0] === activeCategory;
+    });
+
+  tipsGrid.innerHTML = tips.length
+    ? tips.map(({ tip, index }) => {
+      const isFavorite = favoriteTipIds.has(index);
+      const label = isFavorite ? data[language].removeTip : data[language].saveTip;
+      return `<article class="tip-card">
+        <div class="tip-card-heading">
+          <span class="tip-icon">${escapeHtml(tip[3])}</span>
+          <button class="tip-save ${isFavorite ? "saved" : ""}" type="button" data-tip-id="${index}" aria-label="${escapeHtml(label)}" aria-pressed="${isFavorite}" title="${escapeHtml(label)}">
+            <span aria-hidden="true">${isFavorite ? "★" : "☆"}</span>
+          </button>
+        </div>
+        <h3>${escapeHtml(tip[1])}</h3>
+        <p>${escapeHtml(tip[2])}</p>
+      </article>`;
+    }).join("")
+    : `<p class="empty-favorites">${escapeHtml(data[language].emptyFavorites)}</p>`;
 }
+
+tipsGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-tip-id]");
+  if (!button) return;
+
+  const tipId = Number(button.dataset.tipId);
+  if (favoriteTipIds.has(tipId)) favoriteTipIds.delete(tipId);
+  else favoriteTipIds.add(tipId);
+  localStorage.setItem("fortnite-favorite-tips", JSON.stringify([...favoriteTipIds]));
+  renderFilters();
+  renderTips();
+});
 
 function renderFeatured() {
   const tips = data[language].tips;

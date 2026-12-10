@@ -149,6 +149,12 @@ button, a { font: inherit; }
   padding: 18px;
 }
 
+.tip-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .tip-icon {
   width: 42px;
   height: 42px;
@@ -160,8 +166,26 @@ button, a { font: inherit; }
   font-size: 1.25rem;
 }
 
+.tip-save {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.tip-save:hover,
+.tip-save.saved {
+  border-color: rgba(250, 204, 21, 0.4);
+  background: rgba(250, 204, 21, 0.1);
+  color: #facc15;
+}
+
 .tip-card h3 {
-  margin: 16px 0 7px;
+  margin: 12px 0 7px;
   font-size: 1rem;
 }
 
@@ -170,6 +194,17 @@ button, a { font: inherit; }
   color: #94a3b8;
   font-size: 0.84rem;
   line-height: 1.55;
+}
+
+.empty-favorites {
+  grid-column: 1 / -1;
+  margin: 0;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  color: #94a3b8;
+  padding: 28px;
+  text-align: center;
+  line-height: 1.5;
 }
 
 .week-plan {
@@ -431,6 +466,7 @@ button, a { font: inherit; }
 
 button:focus-visible,
 a:focus-visible,
+.tip-save:focus-visible,
 .plan-item:focus-within {
   outline: 3px solid #38bdf8;
   outline-offset: 3px;

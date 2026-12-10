@@ -2,7 +2,8 @@
 
 A browser-based Fortnite chest counter and beginner tips guide with Russian and English interfaces.
 The tips page includes categorized advice, a seven-day checklist, and quizzes at
-easy, medium, and hard difficulty levels.
+easy, medium, and hard difficulty levels. Tips can be saved to a favorites list
+stored in the browser.
 
 ## Open online
 
