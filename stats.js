@@ -37,6 +37,8 @@ const translations = {
     recordEliminations: "Больше всего устранений",
     recordPlacement: "Лучшее место",
     noRecord: "Запиши матч, чтобы установить рекорд.",
+    recordTopTenStreak: "Матчей подряд в топ-10",
+    noTopTenStreak: "Запиши матч в топ-10, чтобы установить серию.",
     recordEyebrow: "НОВЫЙ РЕЗУЛЬТАТ",
     recordTitle: "Записать матч",
     matchDate: "Дата",
@@ -100,6 +102,8 @@ const translations = {
     recordEliminations: "Most eliminations",
     recordPlacement: "Best placement",
     noRecord: "Log a match to set a record.",
+    recordTopTenStreak: "Consecutive top 10 finishes",
+    noTopTenStreak: "Log a top 10 finish to set a streak.",
     recordEyebrow: "NEW RESULT",
     recordTitle: "Log a match",
     matchDate: "Date",
@@ -260,14 +264,19 @@ function renderPersonalRecords() {
   const eliminationsDate = document.querySelector("#record-eliminations-date");
   const placementValue = document.querySelector("#record-placement");
   const placementDate = document.querySelector("#record-placement-date");
+  const streakValue = document.querySelector("#record-top-ten-streak");
+  const streakDate = document.querySelector("#record-top-ten-streak-date");
 
   if (matchHistory.length === 0) {
     eliminationsValue.textContent = "—";
     placementValue.textContent = "—";
+    streakValue.textContent = "—";
     eliminationsDate.textContent = translations[language].noRecord;
     placementDate.textContent = translations[language].noRecord;
+    streakDate.textContent = translations[language].noRecord;
     eliminationsDate.removeAttribute("datetime");
     placementDate.removeAttribute("datetime");
+    streakDate.removeAttribute("datetime");
     return;
   }
 
@@ -277,12 +286,43 @@ function renderPersonalRecords() {
   const bestPlacement = matchHistory.reduce((best, match) =>
     match.placement < best.placement ? match : best,
   );
+  const bestTopTenStreak = getBestTopTenStreak(matchHistory);
   eliminationsValue.textContent = String(bestEliminations.eliminations);
   placementValue.textContent = `#${bestPlacement.placement}`;
   eliminationsDate.textContent = formatDate(bestEliminations.date);
   placementDate.textContent = formatDate(bestPlacement.date);
   eliminationsDate.setAttribute("datetime", bestEliminations.date);
   placementDate.setAttribute("datetime", bestPlacement.date);
+  streakValue.textContent = String(bestTopTenStreak.length);
+  streakDate.textContent = bestTopTenStreak.length
+    ? formatDate(bestTopTenStreak.endDate)
+    : translations[language].noTopTenStreak;
+  if (bestTopTenStreak.endDate) {
+    streakDate.setAttribute("datetime", bestTopTenStreak.endDate);
+  } else {
+    streakDate.removeAttribute("datetime");
+  }
+}
+
+function getBestTopTenStreak(matches) {
+  const orderedMatches = [...matches].sort(
+    (a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt,
+  );
+  let currentLength = 0;
+  let bestStreak = { length: 0, endDate: null };
+
+  for (const match of orderedMatches) {
+    if (match.placement <= 10) {
+      currentLength += 1;
+      if (currentLength > bestStreak.length) {
+        bestStreak = { length: currentLength, endDate: match.date };
+      }
+    } else {
+      currentLength = 0;
+    }
+  }
+
+  return bestStreak;
 }
 
 function getLocalDateString(date = new Date()) {
