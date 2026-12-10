@@ -8,6 +8,8 @@ const translations = {
     increment: "Найден сундук",
     thisSession: "В этой сессии",
     allTime: "Всего",
+    matchStatsTitle: "Статистика матчей",
+    matchStatsHint: "Победы, топ-10 и устранения",
     editTotal: "Изменить",
     totalLabel: "Общее количество сундуков",
     saveTotal: "Сохранить",
@@ -49,6 +51,8 @@ const translations = {
     increment: "Chest found",
     thisSession: "This session",
     allTime: "All time",
+    matchStatsTitle: "Match stats",
+    matchStatsHint: "Wins, top 10s, and eliminations",
     editTotal: "Edit",
     totalLabel: "Total chest count",
     saveTotal: "Save",
@@ -166,7 +170,6 @@ function render() {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = text[element.dataset.i18n];
   });
-
   languageCode.textContent = language === "ru" ? "EN" : "RU";
   languageButton.setAttribute("aria-label", text.languageLabel);
   audioButton.querySelector("span").textContent = listening

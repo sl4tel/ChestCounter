@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Статистика матчей — ChestCounter</title>
+    <link rel="stylesheet" href="stats.css" />
+  </head>
+  <body>
+    <main class="stats-app">
+      <header class="stats-header">
+        <a class="back-link" href="index.html" data-i18n="backToCounter">← К счётчику</a>
+        <div class="header-title">
+          <p>FORTNITE</p>
+          <h1 data-i18n="pageTitle">Статистика матчей</h1>
+        </div>
+        <button id="language-button" class="language-button" type="button" aria-label="Switch to English">EN</button>
+      </header>
+
+      <section class="intro">
+        <span class="intro-icon" aria-hidden="true">◴</span>
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">ТВОЯ ИГРА В ЦИФРАХ</p>
+          <h2 data-i18n="introTitle">Отмечай каждый результат</h2>
+          <p data-i18n="introText">Статистика сохраняется в этом браузере и доступна только тебе.</p>
+        </div>
+      </section>
+
+      <section class="stat-grid" aria-label="Match statistics">
+        <article class="stat-card">
+          <span class="stat-icon win-icon" aria-hidden="true">♛</span>
+          <output id="match-wins" class="stat-value" aria-live="polite">0</output>
+          <h2 data-i18n="wins">Победы</h2>
+          <div class="stat-controls">
+            <button type="button" data-stat="wins" data-change="-1" data-i18n-aria="decreaseWins" aria-label="Уменьшить победы">−</button>
+            <button type="button" data-stat="wins" data-change="1" data-i18n-aria="increaseWins" aria-label="Добавить победу">+</button>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon top-icon" aria-hidden="true">🏆</span>
+          <output id="match-top-ten" class="stat-value" aria-live="polite">0</output>
+          <h2 data-i18n="topTen">Попадания в топ-10</h2>
+          <div class="stat-controls">
+            <button type="button" data-stat="topTen" data-change="-1" data-i18n-aria="decreaseTopTen" aria-label="Уменьшить попадания в топ-10">−</button>
+            <button type="button" data-stat="topTen" data-change="1" data-i18n-aria="increaseTopTen" aria-label="Добавить попадание в топ-10">+</button>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon elimination-icon" aria-hidden="true">✦</span>
+          <output id="match-eliminations" class="stat-value" aria-live="polite">0</output>
+          <h2 data-i18n="eliminations">Устранения</h2>
+          <div class="stat-controls">
+            <button type="button" data-stat="eliminations" data-change="-1" data-i18n-aria="decreaseEliminations" aria-label="Уменьшить устранения">−</button>
+            <button type="button" data-stat="eliminations" data-change="1" data-i18n-aria="increaseEliminations" aria-label="Добавить устранение">+</button>
+          </div>
+        </article>
+      </section>
+
+      <nav class="page-links" aria-label="Other pages">
+        <a href="tips.html" data-i18n="tipsLink">Советы новичку →</a>
+        <a href="index.html" data-i18n="counterLink">Счётчик сундуков →</a>
+      </nav>
+    </main>
+    <script src="stats.js"></script>
+  </body>
+</html>
